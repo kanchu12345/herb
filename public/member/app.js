@@ -146,12 +146,6 @@ function logout() {
 }
 
 async function loadUserDashboard(userId, token) {
-    // Update referral link text
-    const refLinkLeft = document.getElementById('ref-link-left');
-    const refLinkRight = document.getElementById('ref-link-right');
-    if (refLinkLeft) refLinkLeft.value = `http://localhost:5000/?ref=${userId}&pos=left`;
-    if (refLinkRight) refLinkRight.value = `http://localhost:5000/?ref=${userId}&pos=right`;
-
     try {
         const res = await fetch(`${API_BASE}/members/${userId}/dashboard`, {
             headers: { 'Authorization': `Bearer ${token}` }
@@ -169,6 +163,13 @@ async function loadUserDashboard(userId, token) {
         
         document.getElementById('welcome-id').innerText = userId;
         document.getElementById('profile-id-badge').innerText = `ID: ${userId}`;
+
+        // Populate referral links
+        const refLinkLeft = document.getElementById('ref-link-left');
+        const refLinkRight = document.getElementById('ref-link-right');
+        const refCode = data.user.referral_code || userId;
+        if (refLinkLeft) refLinkLeft.value = `http://localhost:5000/?ref=${refCode}&pos=left`;
+        if (refLinkRight) refLinkRight.value = `http://localhost:5000/?ref=${refCode}&pos=right`;
 
         // Populate Profile Form fields so user can edit them
         const profFname = document.getElementById('prof-fname');

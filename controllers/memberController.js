@@ -4,7 +4,7 @@ exports.getDashboard = async (req, res) => {
     const { userId } = req.params;
     
     try {
-        const [userRows] = await db.execute('SELECT f_name, l_name, email, status, sponsor FROM user WHERE id = ?', [userId]);
+        const [userRows] = await db.execute('SELECT f_name, l_name, email, status, sponsor, referral_code FROM user WHERE id = ?', [userId]);
         if (userRows.length === 0) return res.status(404).json({ message: 'User not found' });
         
         const [pointsRows] = await db.execute('SELECT left_points, right_points FROM points WHERE user_id = ?', [userId]);
@@ -16,7 +16,8 @@ exports.getDashboard = async (req, res) => {
                 last_name: userRows[0].l_name,
                 email: userRows[0].email,
                 status: userRows[0].status,
-                sponsor_id: userRows[0].sponsor
+                sponsor_id: userRows[0].sponsor,
+                referral_code: userRows[0].referral_code
             },
             points: pointsRows[0] || { left_points: 0, right_points: 0 },
             income: incomeRows[0] || { current_bal: 0, total_income: 0 }

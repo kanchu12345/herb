@@ -1,4 +1,5 @@
 const db = require('../config/db');
+const crypto = require('crypto');
 
 exports.processCheckout = async (req, res) => {
     const {
@@ -19,14 +20,26 @@ exports.processCheckout = async (req, res) => {
 
         try {
             // Determine the parent ID (if not explicitly given, default to sponsor)
-            const actualSponsor = sponsor_id || '0';
+            let actualSponsor = '0';
+            if (sponsor_id && sponsor_id.trim() !== '') {
+                const [sponsorRows] = await connection.execute('SELECT id FROM user WHERE referral_code = ?', [sponsor_id.trim()]);
+                if (sponsorRows.length > 0) {
+                    actualSponsor = sponsorRows[0].id.toString();
+                } else {
+                    connection.release();
+                    return res.status(400).json({ message: 'Invalid Sponsor Referral Code provided.' });
+                }
+            }
+            
             const actualParent = parent_id || actualSponsor;
+
+            const newRefCode = 'LDM-' + crypto.randomBytes(3).toString('hex').toUpperCase();
 
             // 1. Insert User (status is 0 by default, pending order approval)
             const [userResult] = await connection.execute(
-                `INSERT INTO user (f_name, l_name, nic, email, mobile, city, sponsor, side, status, password, p_package, dob, mobile_two, disticrt) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                [first_name, last_name, nic, email, phone, address, actualSponsor, position || 'left', 0, password, product_id || '1', '', '', '']
+                `INSERT INTO user (f_name, l_name, nic, email, mobile, city, sponsor, side, status, password, p_package, dob, mobile_two, disticrt, referral_code) 
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+                [first_name, last_name, nic, email, phone, address, actualSponsor, position || 'left', 0, password, product_id || '1', '', '', '', newRefCode]
             );
             const newUserId = userResult.insertId;
 
