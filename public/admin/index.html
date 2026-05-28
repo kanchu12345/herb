@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanka Direct Marketing Company (PVT) LTD | Admin Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="top-header">
+        <div class="brand">
+            <h2>Lanka Direct <span class="text-primary">Marketing</span></h2>
+        </div>
+        
+        <div class="header-search">
+            <input type="text" placeholder="Search for items...">
+        </div>
+
+        <div class="user-profile">
+            <a href="/login.html" class="btn btn-primary" style="padding: 0.5rem 1rem; text-decoration: none; color: white;"><i class="fa-solid fa-user"></i> Login / Dashboard</a>
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navbar -->
+    <div class="sub-navbar">
+        <div class="sub-links">
+            <a href="/#products" class="btn btn-primary" style="padding: 0.5rem 1rem; color: white;">Shop Now</a>
+            <a href="/">Home</a>
+            <a href="/#about">About Us</a>
+            <a href="/#contact">Contact Us</a>
+        </div>
+        <div class="contact-info">
+            <i class="fa-solid fa-headset"></i>
+            <span>070 772 2122<br><small style="font-size: 0.7rem; color: var(--text-muted);">Support Center</small></span>
+        </div>
+    </div>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2 style="font-size: 1.1rem; text-align: center;">Lanka Direct Marketing Company <br><span class="text-primary">(PVT) LTD</span><br>Admin</h2>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-tab="dashboard"><i class="fa-solid fa-chart-pie"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-tab="orders"><i class="fa-solid fa-receipt"></i> Pending Orders</a>
+                <a href="#" class="nav-link" data-tab="users"><i class="fa-solid fa-users"></i> Network Users</a>
+                <a href="#" class="nav-link" data-tab="withdrawals"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawals</a>
+                <a href="#" class="nav-link" data-tab="products"><i class="fa-solid fa-box"></i> Products</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search users or orders...">
+                </div>
+                <div class="admin-profile">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=3b82f6&color=fff" alt="Admin">
+                    <span>Admin User</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Dashboard Tab -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h1 class="page-title" style="margin-bottom: 0;">Overview</h1>
+                        <button class="btn btn-primary" id="btn-run-payout" onclick="runPayout()"><i class="fa-solid fa-money-check-dollar"></i> Run Daily Payout</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Users</h3>
+                                <p id="stat-total-users">--</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Pending Orders</h3>
+                                <p id="stat-pending-orders">--</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                <i class="fa-solid fa-sack-dollar"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Sales (LKR)</h3>
+                                <p id="stat-total-sales">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Tab -->
+                <section id="tab-orders" class="tab-pane">
+                    <h1 class="page-title">Order Management</h1>
+                    <div class="card glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>User</th>
+                                    <th>Product</th>
+                                    <th>Amount (LKR)</th>
+                                    <th>Status</th>
+                                    <th>Bank Slip</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-tbody">
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Users Tab -->
+                <section id="tab-users" class="tab-pane">
+                    <h1 class="page-title">Network Users</h1>
+                    <div class="card glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Sponsor</th>
+                                    <th>Left Pts</th>
+                                    <th>Right Pts</th>
+                                    <th>Status</th>
+                                    <th>Join Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Withdrawals Tab -->
+                <section id="tab-withdrawals" class="tab-pane">
+                    <h1 class="page-title">Withdrawal Requests</h1>
+                    <div class="card glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>User</th>
+                                    <th>Amount (LKR)</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="withdrawals-tbody">
+                                <!-- JS injected rows -->
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding: 2rem;">No pending withdrawal requests.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Products Tab -->
+                <section id="tab-products" class="tab-pane">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h1 class="page-title" style="margin-bottom: 0;">Product Management</h1>
+                        <button class="btn btn-primary" onclick="openProductModal()"><i class="fa-solid fa-plus"></i> Add Product</button>
+                    </div>
+                    <div class="card glass-card">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Product Name</th>
+                                    <th>Price (LKR)</th>
+                                    <th>Courier Charge</th>
+                                    <th>Point Value</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-tbody">
+                                <!-- JS injected rows -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Lanka Direct Marketing Company (PVT) LTD</h3>
+                <p>Empowering lives through health and wealth.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Lanka Direct Marketing Company (PVT) LTD. All rights reserved.
+        </div>
+        <div class="design-credits">
+            Design Credits: <a href="https://web.facebook.com/profile.php?id=100082101311247" target="_blank">Infinite Design</a>
+        </div>
+    </footer>
+
+    <!-- Bank Slip Modal -->
+    <div class="modal" id="slip-modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn" id="close-modal">&times;</span>
+            <h2>Bank Deposit Slip</h2>
+            <div class="slip-container">
+                <img id="modal-slip-image" src="" alt="Bank Slip">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-danger" id="modal-reject-btn">Reject Order</button>
+                <button class="btn btn-success" id="modal-approve-btn">Approve & Bubble Points</button>
+            </div>
+        </div>
+    </div>
+    <!-- Product Modal -->
+    <div class="modal" id="product-modal">
+        <div class="modal-content glass-card" style="max-width: 500px;">
+            <span class="close-btn" id="close-product-modal">&times;</span>
+            <h2 id="product-modal-title">Add Product</h2>
+            <form id="product-form" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+                <input type="hidden" id="product-id">
+                <div>
+                    <label>Product Name</label>
+                    <input type="text" id="product-name" required style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Price (LKR)</label>
+                    <input type="number" id="product-price" required style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Courier Charge (LKR)</label>
+                    <input type="number" id="product-courier" required style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Point Value (PV)</label>
+                    <input type="number" id="product-pv" required style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Badge Text (Optional)</label>
+                    <input type="text" id="product-badge" placeholder="e.g. Free Courier" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Icon Class (Optional)</label>
+                    <input type="text" id="product-icon" placeholder="e.g. fa-box-open" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div>
+                    <label>Product Image (Optional)</label>
+                    <input type="file" id="product-image" accept="image/*" style="width: 100%; padding: 0.5rem; border-radius: 4px; border: 1px solid #ccc; background: rgba(255,255,255,0.05); color: #fff;">
+                </div>
+                <div class="modal-actions" style="margin-top: 1rem;">
+                    <button type="submit" class="btn btn-success" id="save-product-btn">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

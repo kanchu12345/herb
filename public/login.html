@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Lanka Direct Marketing Company (PVT) LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="top-header" style="background: #fff; height: 70px; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100;">
+        <div class="brand" style="display: flex; align-items: center; gap: 1rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; margin: 0; color: #1e293b;">Lanka Direct <span class="text-primary">Marketing</span></h2>
+        </div>
+        
+        <div class="header-search" style="flex: 1; max-width: 400px; margin: 0 2rem;">
+            <input type="text" placeholder="Search for items..." style="width: 100%; padding: 0.75rem 1rem; border-radius: 2rem; border: 1px solid #e2e8f0; background: #f8fafc; outline: none; color: #1e293b;">
+        </div>
+
+        <div class="user-profile" style="display: flex; align-items: center; gap: 1.5rem;">
+            <a href="/login.html" class="btn btn-primary" style="padding: 0.5rem 1rem; text-decoration: none; color: white; background: #10b981; border-radius: 0.5rem;"><i class="fa-solid fa-user"></i> Login / Dashboard</a>
+            <div class="cart-icon" style="position: relative; font-size: 1.2rem; color: #1e293b; cursor: pointer;">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" style="position: absolute; top: -8px; right: -8px; background: #10b981; color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 10px;">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navbar -->
+    <div class="sub-navbar" style="background: #fff; padding: 0.75rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0;">
+        <div class="sub-links" style="display: flex; gap: 2rem; align-items: center;">
+            <a href="/#products" class="btn btn-primary" style="padding: 0.5rem 1rem; color: white; background: #10b981; text-decoration: none; border-radius: 0.5rem;">Shop Now</a>
+            <a href="/" style="text-decoration: none; color: #1e293b; font-weight: 500;">Home</a>
+            <a href="/#about" style="text-decoration: none; color: #1e293b; font-weight: 500;">About Us</a>
+            <a href="/#contact" style="text-decoration: none; color: #1e293b; font-weight: 500;">Contact Us</a>
+        </div>
+        <div class="contact-info" style="display: flex; align-items: center; gap: 0.5rem; color: #10b981; font-weight: 600;">
+            <i class="fa-solid fa-headset"></i>
+            <span>070 772 2122<br><small style="font-size: 0.7rem; color: #64748b;">Support Center</small></span>
+        </div>
+    </div>
+
+    <div class="login-container">
+        <!-- Decoration Orbs -->
+        <div class="glass-orb orb-1"></div>
+        <div class="glass-orb orb-2"></div>
+        
+        <div class="login-card glass-panel">
+            <div class="login-header">
+                <a href="/" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Store</a>
+                <div class="logo">
+                    <h2 style="font-size: 1.2rem; line-height: 1.2;">Lanka Direct Marketing Company <br><span class="text-primary">(PVT) LTD</span></h2>
+                </div>
+                <p>Sign in to access your portal</p>
+            </div>
+            
+            <!-- Login Type Switcher -->
+            <div class="role-switcher">
+                <button class="role-btn active" data-role="member" onclick="switchRole('member')">
+                    <i class="fa-solid fa-user"></i> Member
+                </button>
+                <button class="role-btn" data-role="admin" onclick="switchRole('admin')">
+                    <i class="fa-solid fa-shield-halved"></i> Admin
+                </button>
+            </div>
+            
+            <form id="login-form" class="login-form">
+                <input type="hidden" id="login-role" name="role" value="member">
+                
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" name="remember">
+                        <span class="checkmark"></span>
+                        Remember me
+                    </label>
+                    <a href="#" class="forgot-link">Forgot password?</a>
+                </div>
+                
+                <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign In</button>
+            </form>
+            
+            <div class="login-footer">
+                <p>Don't have an account? <a href="/#products" class="text-primary">Join Now</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function switchRole(role) {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.role-btn[data-role="${role}"]`).classList.add('active');
+            document.getElementById('login-role').value = role;
+        }
+
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = document.getElementById('login-btn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Authenticating...';
+            btn.disabled = true;
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData.entries());
+            
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await res.json();
+                
+                if (res.ok) {
+                    localStorage.setItem('token', result.token);
+                    localStorage.setItem('user', JSON.stringify(result.user));
+                    window.location.href = data.role === 'admin' ? '/admin' : '/member';
+                } else {
+                    alert('Login failed: ' + result.message);
+                    btn.innerHTML = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                alert('Network error. Please try again.');
+                console.error(error);
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+    <!-- Footer -->
+    <footer class="site-footer" style="background: #fff; border-top: 1px solid #e2e8f0; padding: 3rem 2rem 2rem; margin-top: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem;">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem; color: #10b981;">Lanka Direct Marketing Company (PVT) LTD</h3>
+                <p style="color: #64748b;">Empowering lives through health and wealth.</p>
+            </div>
+        </div>
+        <div class="copyright" style="text-align: center; color: #64748b; padding-top: 1rem;">
+            &copy; 2026 Lanka Direct Marketing Company (PVT) LTD. All rights reserved.
+        </div>
+        <div class="design-credits" style="text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 0.5rem;">
+            Design Credits: <a href="https://web.facebook.com/profile.php?id=100082101311247" target="_blank" style="color: #10b981; text-decoration: none; font-weight: 600;">Infinite Design</a>
+        </div>
+    </footer>
+</body>
+</html>

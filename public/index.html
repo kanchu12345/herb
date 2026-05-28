@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lanka Direct Marketing Company (PVT) LTD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="store.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <header class="top-header">
+        <div class="brand">
+            <h2>Lanka Direct <span class="text-primary">Marketing</span></h2>
+        </div>
+        
+        <div class="header-search">
+            <input type="text" placeholder="Search for items...">
+        </div>
+
+        <div class="user-profile">
+            <a href="/login.html" class="btn btn-primary" style="padding: 0.5rem 1rem; text-decoration: none; color: white;"><i class="fa-solid fa-user"></i> Login / Dashboard</a>
+            <div class="cart-icon">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sub Navbar -->
+    <div class="sub-navbar">
+        <div class="sub-links">
+            <a href="#products" class="btn btn-primary" style="padding: 0.5rem 1rem; color: white;">Shop Now</a>
+            <a href="#">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="contact-info">
+            <i class="fa-solid fa-headset"></i>
+            <span>070 772 2122<br><small style="font-size: 0.7rem; color: var(--text-muted);">Support Center</small></span>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge">Lanka Direct Marketing Company Exclusive</span>
+            <h1 class="hero-title">Experience the Magic of <span class="text-gradient">Premium Garlic Bites</span></h1>
+            <p class="hero-subtitle">Delicious, healthy, and locally sourced. Start your journey with Lanka Direct Marketing Company (PVT) LTD today and unlock the power of natural wellness and passive income.</p>
+            <div class="hero-actions">
+                <a href="#products" class="btn btn-primary btn-lg">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                <a href="#business" class="btn btn-secondary btn-lg">Join Network</a>
+            </div>
+        </div>
+        <div class="hero-image-wrapper">
+            <img src="uploads/main_hero.png" alt="Premium Garlic Bites" style="width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); border: 1px solid var(--border);">
+        </div>
+    </header>
+
+    <!-- Products Section -->
+    <section id="products" class="products-section">
+        <div class="section-header">
+            <h2>Our Premium Selection</h2>
+            <p>Choose your starting pack to join the Lanka Direct Marketing Company network.</p>
+        </div>
+        
+        <div class="products-grid" id="products-grid-container">
+            <div style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fa-solid fa-circle-notch fa-spin fa-2x text-primary" style="margin-bottom: 1rem;"></i>
+                <p>Loading products...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal hidden">
+        <div class="modal-backdrop" onclick="closeCheckoutModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckoutModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-header">
+                <h2>Join Lanka Direct Marketing Company</h2>
+                <p>Complete your purchase to create your account and secure your position.</p>
+            </div>
+            
+            <form id="checkout-form" class="checkout-form" enctype="multipart/form-data">
+                <input type="hidden" id="product_id" name="product_id" value="">
+                
+                <div class="form-section">
+                    <h3>1. Personal Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name</label>
+                            <input type="text" name="first_name" required placeholder="John">
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name</label>
+                            <input type="text" name="last_name" required placeholder="Doe">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>NIC Number</label>
+                            <input type="text" name="nic" required placeholder="1990xxxxxxxV">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="text" name="phone" required placeholder="07xxxxxxxx">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" name="email" required placeholder="john@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Shipping Address</label>
+                        <textarea name="address" required placeholder="Enter your full address for delivery" rows="2"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password (For your account)</label>
+                        <input type="password" name="password" required placeholder="Create a strong password">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>2. Network Information</h3>
+                    
+                    <div class="form-group" style="margin-bottom: 15px;">
+                        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; background: rgba(255,255,255,0.05); padding: 10px 15px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);">
+                            <input type="checkbox" id="has-sponsor-checkbox" style="width: 18px; height: 18px; accent-color: var(--primary);">
+                            <span style="font-weight: 500; font-size: 0.95rem;">I have a Sponsor ID / Referral Link</span>
+                        </label>
+                    </div>
+
+                    <div id="network-fields-container" style="display: none;">
+                        <div class="form-row">
+                        <div class="form-group" style="width: 100%;">
+                            <label>Sponsor ID</label>
+                            <input type="number" id="sponsor_id" name="sponsor_id" placeholder="Optional">
+                            <small>The person who introduced you</small>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" style="display: none;">
+                        <label>Placement Position</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="position" value="left" checked>
+                                <span>Left Leg</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="position" value="right">
+                                <span>Right Leg</span>
+                            </label>
+                        </div>
+                    </div>
+                    </div> <!-- End network-fields-container -->
+                </div>
+
+                <div class="form-section">
+                    <h3>3. Payment Verification</h3>
+                    <div class="payment-info">
+                        <p><strong>Bank:</strong> Commercial Bank</p>
+                        <p><strong>Account Name:</strong> Lanka Direct Marketing Company (PVT) LTD</p>
+                        <p><strong>Account No:</strong> 1000 1234 5678</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Bank Deposit Slip</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="bank_slip_image" name="bank_slip_image" accept="image/*" required>
+                            <div class="file-upload-design">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span>Click to upload slip image</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeCheckoutModal()">Cancel</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Complete Checkout</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Lanka Direct Marketing Company (PVT) LTD</h3>
+                <p>Empowering lives through health and wealth.</p>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Lanka Direct Marketing Company (PVT) LTD. All rights reserved.
+        </div>
+        <div class="design-credits">
+            Design Credits: <a href="https://web.facebook.com/profile.php?id=100082101311247" target="_blank">Infinite Design</a>
+        </div>
+    </footer>
+
+    <script src="store.js"></script>
+    <script>
+        // File upload UI enhancement
+        const fileInput = document.getElementById('bank_slip_image');
+        const fileDesign = document.querySelector('.file-upload-design span');
+        if (fileInput && fileDesign) {
+            fileInput.addEventListener('change', function(e) {
+                if (e.target.files.length > 0) {
+                    fileDesign.textContent = e.target.files[0].name;
+                    fileDesign.style.color = 'var(--primary)';
+                } else {
+                    fileDesign.textContent = 'Click to upload slip image';
+                    fileDesign.style.color = 'inherit';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
